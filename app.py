@@ -76,6 +76,7 @@ while True:
         phone = input("رقم تليفونك")
         adress = input("عنوانك")
         import urllib.parse
+        import os
         msg = "طلب جديد: " + name + ' التليفون: ' + phone + ' المقاس: ' + choise + ' العنوان: ' + adress
         link = "https://wa.me/201500419465?text=" + urllib.parse.quote(msg)
         print("تم الحجز")
@@ -88,5 +89,6 @@ while True:
     else:
         print("تمام ، شكرا ليكي")
 if __name__ == "__main__":
-    app.run(debug=True)
+  import os
+app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))  
     
